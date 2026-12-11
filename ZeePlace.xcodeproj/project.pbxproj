@@ -1,0 +1,359 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA0000000000000000000001 /* ZeePlaceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* ZeePlaceApp.swift */; };
+		AA0000000000000000000002 /* MainMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* MainMenuView.swift */; };
+		AA0000000000000000000003 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* Theme.swift */; };
+		AA0000000000000000000004 /* BlobCharacter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* BlobCharacter.swift */; };
+		AA0000000000000000000005 /* BigButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* BigButton.swift */; };
+		AA0000000000000000000006 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000006 /* Haptics.swift */; };
+		AA0000000000000000000007 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000007 /* SoundManager.swift */; };
+		AA0000000000000000000008 /* PairsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000008 /* PairsModel.swift */; };
+		AA0000000000000000000009 /* PairsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000009 /* PairsViewModel.swift */; };
+		AA0000000000000000000010 /* PairsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000010 /* PairsView.swift */; };
+		AA0000000000000000000011 /* ShopModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000011 /* ShopModel.swift */; };
+		AA0000000000000000000013 /* ShopViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000013 /* ShopViewModel.swift */; };
+		AA0000000000000000000014 /* ShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000014 /* ShopView.swift */; };
+		AA0000000000000000000012 /* CakesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000012 /* CakesModel.swift */; };
+		AA0000000000000000000015 /* CakesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000015 /* CakesViewModel.swift */; };
+		AA0000000000000000000016 /* CakesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000016 /* CakesView.swift */; };
+		AA0000000000000000000017 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000017 /* ConfettiView.swift */; };
+		AA0000000000000000000018 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000018 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BB0000000000000000000001 /* ZeePlaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZeePlaceApp.swift; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* MainMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenuView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000003 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		BB0000000000000000000004 /* BlobCharacter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlobCharacter.swift; sourceTree = "<group>"; };
+		BB0000000000000000000005 /* BigButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BigButton.swift; sourceTree = "<group>"; };
+		BB0000000000000000000006 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		BB0000000000000000000007 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
+		BB0000000000000000000008 /* PairsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairsModel.swift; sourceTree = "<group>"; };
+		BB0000000000000000000009 /* PairsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairsViewModel.swift; sourceTree = "<group>"; };
+		BB0000000000000000000010 /* PairsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairsView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000011 /* ShopModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopModel.swift; sourceTree = "<group>"; };
+		BB0000000000000000000013 /* ShopViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopViewModel.swift; sourceTree = "<group>"; };
+		BB0000000000000000000014 /* ShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000012 /* CakesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CakesModel.swift; sourceTree = "<group>"; };
+		BB0000000000000000000015 /* CakesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CakesViewModel.swift; sourceTree = "<group>"; };
+		BB0000000000000000000016 /* CakesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CakesView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000017 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000018 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BB0000000000000000000100 /* ZeePlace.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZeePlace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CC0000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DD0000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				DD0000000000000000000002 /* ZeePlace */,
+				DD0000000000000000000010 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000010 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000100 /* ZeePlace.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000002 /* ZeePlace */ = {
+			isa = PBXGroup;
+			children = (
+				DD0000000000000000000003 /* App */,
+				DD0000000000000000000004 /* Shared */,
+				DD0000000000000000000005 /* PurblePairs */,
+				DD0000000000000000000006 /* PurbleShop */,
+				DD0000000000000000000007 /* ComfyCakes */,
+				BB0000000000000000000018 /* Assets.xcassets */,
+			);
+			path = ZeePlace;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000003 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000001 /* ZeePlaceApp.swift */,
+				BB0000000000000000000002 /* MainMenuView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000004 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000003 /* Theme.swift */,
+				BB0000000000000000000004 /* BlobCharacter.swift */,
+				BB0000000000000000000005 /* BigButton.swift */,
+				BB0000000000000000000006 /* Haptics.swift */,
+				BB0000000000000000000007 /* SoundManager.swift */,
+				BB0000000000000000000017 /* ConfettiView.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000005 /* PurblePairs */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000008 /* PairsModel.swift */,
+				BB0000000000000000000009 /* PairsViewModel.swift */,
+				BB0000000000000000000010 /* PairsView.swift */,
+			);
+			path = PurblePairs;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000006 /* PurbleShop */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000011 /* ShopModel.swift */,
+				BB0000000000000000000013 /* ShopViewModel.swift */,
+				BB0000000000000000000014 /* ShopView.swift */,
+			);
+			path = PurbleShop;
+			sourceTree = "<group>";
+		};
+		DD0000000000000000000007 /* ComfyCakes */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000012 /* CakesModel.swift */,
+				BB0000000000000000000015 /* CakesViewModel.swift */,
+				BB0000000000000000000016 /* CakesView.swift */,
+			);
+			path = ComfyCakes;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EE0000000000000000000001 /* ZeePlace */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF0000000000000000000002 /* Build configuration list for PBXNativeTarget "ZeePlace" */;
+			buildPhases = (
+				CC0000000000000000000002 /* Sources */,
+				CC0000000000000000000001 /* Frameworks */,
+				CC0000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZeePlace;
+			productName = ZeePlace;
+			productReference = BB0000000000000000000100 /* ZeePlace.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EE0000000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					EE0000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = FF0000000000000000000001 /* Build configuration list for PBXProject "ZeePlace" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DD0000000000000000000001;
+			productRefGroup = DD0000000000000000000010 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EE0000000000000000000001 /* ZeePlace */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CC0000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000018 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CC0000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000001 /* ZeePlaceApp.swift in Sources */,
+				AA0000000000000000000002 /* MainMenuView.swift in Sources */,
+				AA0000000000000000000003 /* Theme.swift in Sources */,
+				AA0000000000000000000004 /* BlobCharacter.swift in Sources */,
+				AA0000000000000000000005 /* BigButton.swift in Sources */,
+				AA0000000000000000000006 /* Haptics.swift in Sources */,
+				AA0000000000000000000007 /* SoundManager.swift in Sources */,
+				AA0000000000000000000008 /* PairsModel.swift in Sources */,
+				AA0000000000000000000009 /* PairsViewModel.swift in Sources */,
+				AA0000000000000000000010 /* PairsView.swift in Sources */,
+				AA0000000000000000000011 /* ShopModel.swift in Sources */,
+				AA0000000000000000000013 /* ShopViewModel.swift in Sources */,
+				AA0000000000000000000014 /* ShopView.swift in Sources */,
+				AA0000000000000000000012 /* CakesModel.swift in Sources */,
+				AA0000000000000000000015 /* CakesViewModel.swift in Sources */,
+				AA0000000000000000000016 /* CakesView.swift in Sources */,
+				AA0000000000000000000017 /* ConfettiView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		FF0000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FF0000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FF0000000000000000000013 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.zeeplace.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FF0000000000000000000014 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.zeeplace.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FF0000000000000000000001 /* Build configuration list for PBXProject "ZeePlace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF0000000000000000000011 /* Debug */,
+				FF0000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF0000000000000000000002 /* Build configuration list for PBXNativeTarget "ZeePlace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF0000000000000000000013 /* Debug */,
+				FF0000000000000000000014 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EE0000000000000000000002 /* Project object */;
+}
