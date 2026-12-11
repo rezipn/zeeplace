@@ -1,201 +1,1335 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Zee Place — Rumah Bermain</title>
-<style>
-*{box-sizing:border-box;font-family:Poppins,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;color:#4c1d95;background:linear-gradient(180deg,#fbcfe8,#ddd6fe 55%,#bfdbfe);overflow-x:hidden}
-.blob{position:fixed;border-radius:50%;filter:blur(46px);opacity:.55;animation:floaty 16s ease-in-out infinite;z-index:0}
-@keyframes floaty{50%{transform:translateY(-34px) translateX(18px)}}
-header{position:relative;z-index:2;text-align:center;padding:26px 16px 4px}
-.logo{font-size:clamp(36px,9vw,58px);font-weight:900;background:linear-gradient(90deg,#db2777,#9333ea,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px #fff)}
-.sub{font-weight:700;color:#6d28d9}
-main{position:relative;z-index:2;max-width:900px;margin:auto;padding:16px 16px 46px}
-.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
-.room{border:0;text-align:left;cursor:pointer;border-radius:32px;padding:26px;color:#fff;box-shadow:0 22px 44px rgba(76,29,149,.28);transition:.35s cubic-bezier(.2,1.4,.4,1);animation:cardIn .8s both}
-.room:hover{transform:translateY(-6px) scale(1.02)}.room:active{transform:scale(.97)}
-.room .ic{font-size:64px;display:block;animation:bob 3s ease-in-out infinite}
-.room h2{margin:10px 0 4px;font-size:26px}.room p{margin:0;opacity:.94;font-weight:600}
-@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
-@keyframes cardIn{from{opacity:0;transform:translateY(38px) scale(.95)}to{opacity:1;transform:none}}
-.card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:32px;padding:24px;box-shadow:0 22px 48px rgba(76,29,149,.22);animation:cardIn .6s both}
-.hidden{display:none!important}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.back{border:0;background:#ede9fe;color:#6d28d9;font-weight:900;border-radius:99px;padding:11px 18px;cursor:pointer;transition:.3s}
-.back:active{transform:scale(.93)}
-.pill{background:#fdf4ff;border:2px solid #f0abfc;border-radius:99px;padding:8px 16px;font-weight:900}
-.big{border:0;background:linear-gradient(120deg,#db2777,#9333ea);color:#fff;font-weight:900;border-radius:99px;padding:14px 28px;cursor:pointer;font-size:17px;box-shadow:0 14px 30px rgba(219,39,119,.35);transition:.3s cubic-bezier(.2,1.4,.4,1)}
-.big:hover{transform:translateY(-3px)}.big:active{transform:scale(.94)}.big:disabled{background:#cbd5e1;box-shadow:none}
-/* kue */
-.cakeWrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
-@media(max-width:680px){.cakeWrap{grid-template-columns:1fr}}
-.stage{background:linear-gradient(180deg,#fdf2f8,#fce7f3);border-radius:28px;min-height:320px;display:grid;place-items:center;position:relative;overflow:hidden}
-.plate{width:230px;height:44px;background:radial-gradient(ellipse,#fff,#e2e8f0);border-radius:50%;box-shadow:0 16px 28px rgba(0,0,0,.16);position:absolute;bottom:52px}
-.cake{position:relative;z-index:2;display:flex;flex-direction:column-reverse;align-items:center;margin-bottom:74px;transition:.4s}
-.layer{border-radius:18px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.12);animation:dropIn .55s cubic-bezier(.2,1.5,.4,1) both;position:relative}
-@keyframes dropIn{from{transform:translateY(-90px) scale(.8);opacity:0}to{transform:none;opacity:1}}
-.frost{position:absolute;top:-9px;left:4%;right:4%;height:24px;border-radius:99px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
-.topping{font-size:44px;animation:bob 2.6s ease-in-out infinite;z-index:3}
-.opts{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
-.opt{border:3px solid transparent;background:#fff;border-radius:18px;padding:11px 15px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.08);transition:.3s cubic-bezier(.2,1.4,.4,1);color:#4c1d95}
-.opt:hover{transform:translateY(-3px)}.opt:active{transform:scale(.93)}
-.opt.active{border-color:#db2777;background:#fdf2f8}
-.swatch{width:26px;height:26px;border-radius:50%;display:inline-block;vertical-align:-7px;margin-right:7px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
-.order{background:#fff7ed;border:2px dashed #fdba74;border-radius:20px;padding:14px 18px;font-weight:700}
-/* pairs */
-.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-.pcard{aspect-ratio:.82;border:0;border-radius:22px;cursor:pointer;font-size:clamp(34px,8vw,54px);display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#a855f7,#db2777);box-shadow:0 14px 28px rgba(147,51,234,.3);transition:.45s cubic-bezier(.2,1.3,.4,1);transform-style:preserve-3d}
-.pcard.open{background:#fff;transform:rotateY(180deg) scale(1.03)}
-.pcard.done{background:#dcfce7;transform:scale(.96);opacity:.75;cursor:default}
-.pcard:active{transform:scale(.93)}
-/* shop */
-.purbleStage{background:linear-gradient(180deg,#eff6ff,#dbeafe);border-radius:28px;min-height:330px;display:grid;place-items:center;position:relative;overflow:hidden}
-.purble{font-size:150px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(0,0,0,.18));position:relative;z-index:2}
-.worn{position:absolute;z-index:3;font-size:64px;left:50%;transform:translateX(-50%)}
-.guessRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-select{font:inherit;font-weight:800;color:#4c1d95;border:2px solid #ddd6fe;border-radius:16px;padding:12px;background:#fff}
-.history{margin-top:16px;display:grid;gap:9px}
-.hrow{background:#fff;border-radius:16px;padding:11px 15px;font-weight:700;box-shadow:0 6px 14px rgba(0,0,0,.06);animation:cardIn .45s both}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#4c1d95;color:#fff;padding:14px 24px;border-radius:99px;font-weight:800;z-index:20;opacity:0;transition:.35s;pointer-events:none;max-width:94vw;text-align:center}
-.toast.show{opacity:1;bottom:40px}
-.confetti{position:fixed;top:-14px;z-index:30;pointer-events:none;animation:fall linear forwards;border-radius:3px}
-@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
-</style><link rel="manifest" href="manifest.webmanifest">
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ec4899">
-<link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Zee Place 3D">
+<title>Zee Place 3D — Rumah Bermain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;font-family:Poppins,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#fbcfe8}
+  #app{position:fixed;inset:0}
+  canvas{display:block;touch-action:none}
+  /* ---------- HUD ---------- */
+  #hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:12px 14px;pointer-events:none;z-index:10}
+  #judul{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:3px solid #fff;border-radius:20px;padding:8px 16px;box-shadow:0 6px 20px rgba(190,24,93,.25)}
+  #judul h1{margin:0;font-size:20px;font-weight:800;color:#be185d;line-height:1.1}
+  #judul p{margin:0;font-size:11px;color:#7c3aed;font-weight:600}
+  .tombolHud{display:flex;gap:8px;pointer-events:auto}
+  .btnBulat{width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.9);font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+  .btnBulat:active{transform:scale(.92)}
+  #btnRumah{display:none;width:auto;border-radius:23px;padding:0 16px;font-size:14px;font-weight:800;color:#be185d}
+  /* ---------- Panel bawah per game ---------- */
+  .panel{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(560px,calc(100vw - 20px));background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:3px solid #fff;border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:12px 14px;z-index:10;display:none;max-height:52vh;overflow-y:auto}
+  .panel.aktif{display:block;animation:naik .45s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes naik{from{transform:translate(-50%,40px);opacity:0}}
+  .panel h2{margin:0 0 4px;font-size:17px;color:#6d28d9}
+  .panel .info{font-size:13px;color:#4b5563;margin:0 0 8px}
+  .barisInfo{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .chip{background:#fdf2f8;border:2px solid #f9a8d4;color:#be185d;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px}
+  .btn{border:none;border-radius:999px;padding:10px 20px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ec4899,#8b5cf6);box-shadow:0 6px 16px rgba(236,72,153,.4);transition:transform .12s}
+  .btn:active{transform:scale(.94)}
+  .btn.sekunder{background:#fff;color:#7c3aed;border:2px solid #c4b5fd;box-shadow:none}
+  .btn:disabled{opacity:.45;cursor:default}
+  /* Shop */
+  .slotBaris{display:flex;gap:10px;justify-content:center;margin:8px 0}
+  .slot{width:52px;height:52px;border-radius:50%;border:4px dashed #d1d5db;background:#f9fafb;cursor:pointer;transition:transform .12s}
+  .slot.dipilih{border-style:solid;border-color:#7c3aed;transform:scale(1.12)}
+  .palet{display:flex;gap:10px;justify-content:center;margin:8px 0;flex-wrap:wrap}
+  .warnaBtn{width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  .warnaBtn:active{transform:scale(.9)}
+  #riwayat{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .tebakan{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;color:#6b7280;font-weight:600}
+  .titikWarna{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+  .petunjuk{display:flex;gap:3px;margin-left:6px}
+  .petunjuk span{width:13px;height:13px;border-radius:50%;border:2px solid #9ca3af;background:#fff}
+  .petunjuk span.hitam{background:#1f2937;border-color:#1f2937}
+  /* Cakes */
+  .pesanan{background:#fff7ed;border:2px dashed #fb923c;border-radius:16px;padding:8px 12px;font-size:13px;color:#9a3412;font-weight:600;margin-bottom:8px;text-align:center}
+  .grupPilihan{margin-bottom:7px}
+  .grupPilihan .label{font-size:11px;font-weight:800;color:#7c3aed;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+  .pilihan{display:flex;gap:6px;flex-wrap:wrap}
+  .pilihan button{border:2px solid #e5e7eb;background:#fff;border-radius:999px;padding:6px 13px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;color:#374151}
+  .pilihan button.dipilih{background:#ec4899;border-color:#ec4899;color:#fff}
+  .tengah{text-align:center;margin-top:8px}
+  /* Overlay menang/kalah */
+  #overlay{position:fixed;inset:0;background:rgba(76,29,149,.45);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+  #overlay.aktif{display:flex}
+  .kartuMenang{background:#fff;border-radius:28px;padding:28px 24px;text-align:center;max-width:380px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{from{transform:scale(.6);opacity:0}}
+  .kartuMenang .emoji{font-size:56px}
+  .kartuMenang h2{margin:6px 0;color:#be185d;font-size:24px}
+  .kartuMenang p{color:#4b5563;font-size:14px;margin:0 0 16px}
+  .kartuMenang .aksi{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  #petunjukAwal{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.88);border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;color:#6d28d9;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.15);text-align:center;width:max-content;max-width:calc(100vw - 24px)}
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zee Place">
-</head><body>
-<div class="blob" style="width:300px;height:300px;background:#f9a8d4;top:-70px;left:-70px"></div>
-<div class="blob" style="width:340px;height:340px;background:#93c5fd;bottom:-90px;right:-80px;animation-delay:-6s"></div>
-<header><div class="logo">🏠 Zee Place</div><div class="sub">Rumah bermain • tiga ruangan seru</div></header>
-<main>
-<section id="home">
- <div class="rooms">
-  <button class="room" style="background:linear-gradient(150deg,#ec4899,#f97316)" onclick="show('cake')">
-   <span class="ic">🎂</span><h2>Dapur Kue</h2><p>Buat kue sesuai pesanan pelanggan: bentuk, rasa, frosting, dan topping.</p></button>
-  <button class="room" style="background:linear-gradient(150deg,#8b5cf6,#2563eb);animation-delay:.12s" onclick="show('pairs');startPairs()">
-   <span class="ic">🃏</span><h2>Pasangan Purble</h2><p>Balik kartu dan temukan semua pasangan gambar yang sama.</p></button>
-  <button class="room" style="background:linear-gradient(150deg,#06b6d4,#22c55e);animation-delay:.24s" onclick="show('shop');startShop()">
-   <span class="ic">👒</span><h2>Toko Purble</h2><p>Tebak pakaian rahasia si Purble dari petunjuknya.</p></button>
- </div>
-</section>
+</head>
+<body>
+<div id="app"></div>
 
-<section id="cake" class="card hidden">
- <div class="top"><button class="back" onclick="show('home')">← Rumah</button><h2 style="margin:0">🎂 Dapur Kue</h2>
- <span class="pill">⭐ Skor <span id="cakeScore">0</span></span></div>
- <div class="order" id="cakeOrder" style="margin-top:16px"></div>
- <div class="cakeWrap">
-  <div class="stage"><div class="cake" id="cakeView"></div><div class="plate"></div></div>
-  <div>
-   <strong>1. Bentuk loyang</strong><div class="opts" id="shapeOpts"></div>
-   <strong>2. Rasa kue</strong><div class="opts" id="flavorOpts"></div>
-   <strong>3. Frosting</strong><div class="opts" id="frostOpts"></div>
-   <strong>4. Topping</strong><div class="opts" id="topOpts"></div>
-   <button class="big" onclick="serveCake()">Sajikan Kue 🍽️</button>
+<div id="hud">
+  <div id="judul"><h1>🏠 Zee Place 3D</h1><p id="subJudul">Rumah Bermain</p></div>
+  <div class="tombolHud">
+    <button class="btnBulat" id="btnRumah">🏠 Rumah</button>
+    <button class="btnBulat" id="btnSuara" aria-label="Suara">🔊</button>
   </div>
- </div>
-</section>
+</div>
+<div id="petunjukAwal">Geser untuk memutar rumah • Ketuk pintu berwarna untuk masuk!</div>
 
-<section id="pairs" class="card hidden">
- <div class="top"><button class="back" onclick="show('home')">← Rumah</button><h2 style="margin:0">🃏 Pasangan Purble</h2>
- <span class="pill">Gerakan <span id="moves">0</span> • Pasangan <span id="found">0</span>/8</span></div>
- <div class="pairs" id="pairGrid"></div>
- <p style="text-align:center"><button class="big" onclick="startPairs()">Acak Ulang 🔀</button></p>
-</section>
+<!-- Panel Purble Pairs -->
+<div class="panel" id="panelPairs">
+  <h2>🃏 Purble Pairs</h2>
+  <p class="info">Ketuk dua kartu untuk menemukan pasangan gambar yang sama.</p>
+  <div class="barisInfo">
+    <span class="chip">Langkah: <span id="pairsLangkah">0</span></span>
+    <span class="chip">Pasangan: <span id="pairsKetemu">0</span>/6</span>
+  </div>
+</div>
 
-<section id="shop" class="card hidden">
- <div class="top"><button class="back" onclick="show('home')">← Rumah</button><h2 style="margin:0">👒 Toko Purble</h2>
- <span class="pill">Sisa tebakan <span id="tries">6</span></span></div>
- <p style="font-weight:700">Si Purble menyembunyikan pakaian favoritnya. Tebak topi, warna, dan aksesorinya!</p>
- <div class="purbleStage"><div class="purble">🟣</div><div class="worn" id="wornHat" style="top:38px">❓</div>
- <div class="worn" id="wornAcc" style="bottom:44px;font-size:52px">❓</div></div>
- <div class="guessRow">
-  <select id="gHat"></select><select id="gColor"></select><select id="gAcc"></select>
-  <button class="big" onclick="guessShop()">Tebak!</button>
-  <button class="back" onclick="startShop()">Purble Baru</button>
- </div>
- <div class="history" id="shopHistory"></div>
-</section>
-</main><div class="toast" id="toast"></div>
-<script>
-const $=id=>document.getElementById(id);
-function show(id){['home','cake','pairs','shop'].forEach(x=>$(x).classList.toggle('hidden',x!==id));scrollTo({top:0,behavior:'smooth'})}
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
-function confetti(){for(let i=0;i<70;i++){const c=document.createElement('div');c.className='confetti';
- c.style.left=Math.random()*100+'vw';c.style.width=c.style.height=(7+Math.random()*8)+'px';
- c.style.background=['#ec4899','#9333ea','#2563eb','#facc15','#22c55e'][i%5];
- c.style.animationDuration=(1.8+Math.random()*1.6)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
-const pick=a=>a[Math.floor(Math.random()*a.length)];
+<!-- Panel Purble Shop -->
+<div class="panel" id="panelShop">
+  <h2>🎩 Purble Shop</h2>
+  <p class="info">Tebak pola rahasia 4 warna! ⚫ = warna &amp; posisi benar, ⚪ = warna benar posisi salah.</p>
+  <div class="barisInfo"><span class="chip">Tebakan: <span id="shopSisa">0</span>/8</span></div>
+  <div class="slotBaris" id="shopSlot"></div>
+  <div class="palet" id="shopPalet"></div>
+  <div class="tengah"><button class="btn" id="btnCekShop">Cek Tebakan ✔</button></div>
+  <div id="riwayat"></div>
+</div>
 
-/* ---------- Dapur Kue ---------- */
-const SHAPES=[{id:'bulat',name:'⭕ Bulat',w:210,r:26},{id:'kotak',name:'⬛ Kotak',w:205,r:10},{id:'hati',name:'💗 Hati',w:195,r:60}];
-const FLAVORS=[{id:'cokelat',name:'Cokelat',c:'#7c2d12'},{id:'vanila',name:'Vanila',c:'#fde68a'},{id:'stroberi',name:'Stroberi',c:'#f9a8d4'},{id:'matcha',name:'Matcha',c:'#86efac'}];
-const FROSTS=[{id:'pink',name:'Pink',c:'#ec4899'},{id:'biru',name:'Biru',c:'#38bdf8'},{id:'ungu',name:'Ungu',c:'#a855f7'},{id:'putih',name:'Putih',c:'#ffffff'}];
-const TOPS=[{id:'ceri',name:'🍒 Ceri',ic:'🍒'},{id:'stroberi',name:'🍓 Stroberi',ic:'🍓'},{id:'lilin',name:'🕯️ Lilin',ic:'🕯️'},{id:'bintang',name:'⭐ Bintang',ic:'⭐'}];
-let cake={shape:'bulat',flavor:'cokelat',frost:'pink',top:'ceri'},order=null,cakeScore=0;
-function optRow(el,items,key,swatch){$(el).innerHTML=items.map(o=>
- `<button class="opt ${cake[key]===o.id?'active':''}" onclick="cake.${key}='${o.id}';renderCake()">${swatch?`<span class="swatch" style="background:${o.c}"></span>`:''}${o.name}</button>`).join('')}
-function renderCake(){
- optRow('shapeOpts',SHAPES,'shape');optRow('flavorOpts',FLAVORS,'flavor',1);
- optRow('frostOpts',FROSTS,'frost',1);optRow('topOpts',TOPS,'top');
- const sh=SHAPES.find(x=>x.id===cake.shape),fl=FLAVORS.find(x=>x.id===cake.flavor),
-       fr=FROSTS.find(x=>x.id===cake.frost),tp=TOPS.find(x=>x.id===cake.top);
- $('cakeView').innerHTML=`<div class="layer" style="width:${sh.w}px;height:74px;background:${fl.c};border-radius:${sh.r}px"></div>
-  <div class="layer" style="width:${sh.w*.74}px;height:62px;background:${fl.c};border-radius:${sh.r}px;margin-bottom:-8px">
-  <div class="frost" style="background:${fr.c}"></div></div>
-  <div class="topping">${tp.ic}</div>`;
+<!-- Panel Comfy Cakes -->
+<div class="panel" id="panelCakes">
+  <h2>🧁 Comfy Cakes</h2>
+  <div class="barisInfo">
+    <span class="chip">Skor: <span id="cakesSkor">0</span></span>
+    <span class="chip">Kue benar: <span id="cakesBenar">0</span>/5</span>
+  </div>
+  <div class="pesanan" id="pesananTeks">Pesanan: —</div>
+  <div id="cakesPilihan"></div>
+  <div class="tengah"><button class="btn" id="btnSajikan">Sajikan Kue 🍰</button></div>
+</div>
+
+<!-- Overlay hasil -->
+<div id="overlay">
+  <div class="kartuMenang">
+    <div class="emoji" id="overlayEmoji">🎉</div>
+    <h2 id="overlayJudul">Hebat!</h2>
+    <p id="overlayTeks"></p>
+    <div class="aksi">
+      <button class="btn" id="btnMainLagi">Main Lagi</button>
+      <button class="btn sekunder" id="btnKeRumah">🏠 Ke Rumah</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ============================================================
+   ZEE PLACE 3D — rumah bermain 3D original terinspirasi
+   permainan rumah bermain klasik. Semua karakter & grafis
+   digambar dari kode, tanpa aset eksternal.
+   ============================================================ */
+
+// ---------- Renderer, scene, kamera ----------
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbae6fd);
+scene.fog = new THREE.Fog(0xbae6fd, 60, 160);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 300);
+
+// Posisi tiap area (dipisah jauh agar tidak saling terlihat)
+const AREA = {
+  rumah: new THREE.Vector3(0, 0, 0),
+  pairs: new THREE.Vector3(100, 0, 0),
+  shop:  new THREE.Vector3(200, 0, 0),
+  cakes: new THREE.Vector3(300, 0, 0),
+};
+let modeAktif = 'rumah'; // rumah | pairs | shop | cakes
+
+// ---------- Lampu ----------
+scene.add(new THREE.HemisphereLight(0xffffff, 0xfbcfe8, 0.95));
+const matahari = new THREE.DirectionalLight(0xfff7ed, 1.6);
+matahari.position.set(14, 22, 12);
+matahari.castShadow = true;
+matahari.shadow.mapSize.set(2048, 2048);
+matahari.shadow.camera.left = -22; matahari.shadow.camera.right = 22;
+matahari.shadow.camera.top = 22; matahari.shadow.camera.bottom = -22;
+scene.add(matahari);
+const lampuIsi = new THREE.DirectionalLight(0xffffff, 0.5);
+lampuIsi.position.set(-10, 14, 18);
+scene.add(lampuIsi);
+
+// ---------- Helper material & bentuk ----------
+const mat = (warna, kasar = 0.65) => new THREE.MeshStandardMaterial({ color: warna, roughness: kasar, metalness: 0.02 });
+function kotak(w, h, d, warna, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(warna));
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  return m;
 }
-function newOrder(){order={shape:pick(SHAPES),flavor:pick(FLAVORS),frost:pick(FROSTS),top:pick(TOPS)};
- $('cakeOrder').innerHTML=`🧑‍🍳 <strong>Pesanan:</strong> kue <strong>${order.shape.name}</strong> rasa <strong>${order.flavor.name}</strong>, frosting <strong>${order.frost.name}</strong>, topping <strong>${order.top.name}</strong>.`}
-function serveCake(){let pts=0;
- if(cake.shape===order.shape.id)pts+=25;if(cake.flavor===order.flavor.id)pts+=25;
- if(cake.frost===order.frost.id)pts+=25;if(cake.top===order.top.id)pts+=25;
- cakeScore+=pts;$('cakeScore').textContent=cakeScore;
- if(pts===100){confetti();toast('🎉 Sempurna! Pelanggan senang sekali, +100 poin')}
- else toast('Kue disajikan: '+pts+' poin. '+(pts>=50?'Hampir sempurna!':'Cek lagi pesanannya ya'));
- newOrder()}
-renderCake();newOrder();
+function bola(r, warna, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 22), mat(warna, 0.5));
+  m.position.set(x, y, z); m.castShadow = true;
+  return m;
+}
+function silinder(rAtas, rBawah, h, warna, x = 0, y = 0, z = 0, seg = 28) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rAtas, rBawah, h, seg), mat(warna));
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function kerucut(r, h, warna, x = 0, y = 0, z = 0, seg = 28) {
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, seg), mat(warna));
+  m.position.set(x, y, z); m.castShadow = true;
+  return m;
+}
 
-/* ---------- Pasangan Purble ---------- */
-const FACES=['🍓','🎂','🌈','🦋','🍦','🎈','🌸','🐰'];
-let deck=[],openCards=[],found=0,moves=0,lock=false;
-function startPairs(){deck=[...FACES,...FACES].sort(()=>Math.random()-.5);
- openCards=[];found=0;moves=0;lock=false;$('moves').textContent=0;$('found').textContent=0;
- $('pairGrid').innerHTML=deck.map((f,i)=>`<button class="pcard" id="pc${i}" onclick="flip(${i})">✿</button>`).join('')}
-function flip(i){if(lock)return;const el=$('pc'+i);
- if(el.classList.contains('open')||el.classList.contains('done'))return;
- el.classList.add('open');el.textContent=deck[i];openCards.push(i);
- if(openCards.length<2)return;moves++;$('moves').textContent=moves;lock=true;
- const[a,b]=openCards;
- if(deck[a]===deck[b]){setTimeout(()=>{$('pc'+a).classList.add('done');$('pc'+b).classList.add('done');
-   found++;$('found').textContent=found;openCards=[];lock=false;
-   if(found===8){confetti();toast('🎉 Semua pasangan ketemu dalam '+moves+' gerakan!')}},420)}
- else setTimeout(()=>{[a,b].forEach(x=>{$('pc'+x).classList.remove('open');$('pc'+x).textContent='✿'});
-   openCards=[];lock=false},820)}
+// Tekstur canvas untuk papan nama
+function teksturPapan(teks, warnaLatar) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 160;
+  const g = c.getContext('2d');
+  g.fillStyle = warnaLatar;
+  g.beginPath(); g.roundRect(6, 6, 500, 148, 42); g.fill();
+  g.lineWidth = 10; g.strokeStyle = '#ffffff'; g.stroke();
+  g.fillStyle = '#ffffff'; g.font = '800 58px Poppins, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(teks, 256, 84);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+// ---------- Karakter blob 3D (original, digambar dari kode) ----------
+const semuaBlob = [];
+function buatBlob(aksesori = 'pita', warnaBadan = 0x6ee7b7) {
+  const grup = new THREE.Group();
+  const badan = bola(0.85, warnaBadan, 0, 0.95, 0);
+  badan.scale.set(1, 0.92, 0.95);
+  grup.add(badan);
+  // Kaki kecil
+  grup.add(bola(0.24, warnaBadan, -0.38, 0.16, 0.25));
+  grup.add(bola(0.24, warnaBadan, 0.38, 0.16, 0.25));
+  // Tangan (kanan untuk melambai)
+  const tanganKiri = bola(0.2, warnaBadan, -0.92, 0.95, 0.1);
+  const tanganKanan = new THREE.Group();
+  tanganKanan.position.set(0.85, 1.25, 0.1);
+  const lengan = bola(0.2, warnaBadan, 0.22, 0.1, 0);
+  tanganKanan.add(lengan);
+  grup.add(tanganKiri, tanganKanan);
+  // Mata besar
+  const mata = [];
+  for (const sx of [-0.32, 0.32]) {
+    const putih = bola(0.21, 0xffffff, sx, 1.22, 0.72);
+    putih.scale.set(1, 1.25, 0.55);
+    const pupil = bola(0.1, 0x1f2937, sx, 1.24, 0.86);
+    pupil.scale.set(1, 1.3, 0.5);
+    const kilau = bola(0.035, 0xffffff, sx + 0.04, 1.32, 0.94);
+    grup.add(putih, pupil, kilau);
+    mata.push({ putih, pupil, kilau });
+  }
+  // Pipi pink
+  for (const sx of [-0.58, 0.58]) {
+    const pipi = bola(0.16, 0xf9a8d4, sx, 0.92, 0.68);
+    pipi.scale.set(1, 0.65, 0.4);
+    grup.add(pipi);
+  }
+  // Mulut senyum (torus setengah)
+  const mulut = new THREE.Mesh(
+    new THREE.TorusGeometry(0.17, 0.035, 10, 24, Math.PI),
+    mat(0x1f2937, 0.4)
+  );
+  mulut.position.set(0, 0.92, 0.8);
+  mulut.rotation.z = Math.PI;
+  grup.add(mulut);
+  // Aksesori per ruangan
+  let topiShop = null;
+  if (aksesori === 'pita') {
+    const pita = new THREE.Group();
+    const kiri = kerucut(0.24, 0.5, 0xec4899, -0.26, 0, 0); kiri.rotation.z = Math.PI / 2.3;
+    const kanan = kerucut(0.24, 0.5, 0xec4899, 0.26, 0, 0); kanan.rotation.z = -Math.PI / 2.3;
+    pita.add(kiri, kanan, bola(0.13, 0xdb2777, 0, 0, 0.05));
+    pita.position.set(0.25, 1.82, 0.25); pita.rotation.z = -0.25;
+    grup.add(pita);
+  } else if (aksesori === 'kacamata') {
+    for (const sx of [-0.32, 0.32]) {
+      const bingkai = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.045, 10, 32), mat(0x7c3aed, 0.35));
+      bingkai.position.set(sx, 1.24, 0.8);
+      grup.add(bingkai);
+    }
+    grup.add(kotak(0.22, 0.06, 0.05, 0x7c3aed, 0, 1.3, 0.8));
+    // Topi toko yang warnanya mengikuti tebakan
+    topiShop = new THREE.Group();
+    const mahkota = silinder(0.42, 0.48, 0.55, 0x3b82f6, 0, 0.28, 0);
+    const pinggiran = silinder(0.72, 0.72, 0.07, 0x3b82f6, 0, 0, 0);
+    topiShop.add(mahkota, pinggiran);
+    topiShop.position.set(0, 1.78, 0); topiShop.rotation.z = 0.12;
+    topiShop.userData.bahan = [mahkota.material, pinggiran.material];
+    grup.add(topiShop);
+  } else if (aksesori === 'koki') {
+    const topi = new THREE.Group();
+    topi.add(silinder(0.5, 0.54, 0.34, 0xffffff, 0, 0.1, 0));
+    topi.add(bola(0.42, 0xffffff, 0, 0.48, 0));
+    topi.add(bola(0.3, 0xffffff, -0.34, 0.4, 0.1));
+    topi.add(bola(0.3, 0xffffff, 0.34, 0.4, 0.1));
+    topi.position.set(0, 1.72, 0); topi.rotation.z = 0.08;
+    grup.add(topi);
+  }
+  const data = { grup, mata, tanganKanan, topiShop, fase: Math.random() * 6.28, senangSampai: 0, dasarY: 0 };
+  semuaBlob.push(data);
+  return data;
+}
 
-/* ---------- Toko Purble ---------- */
-const HATS=['🎩 Topi Sulap','👒 Topi Pantai','🧢 Topi Baseball','👑 Mahkota','🎓 Topi Wisuda'];
-const COLORS=['🔴 Merah','🔵 Biru','🟢 Hijau','🟡 Kuning','🟣 Ungu'];
-const ACCS=['🕶️ Kacamata','🎀 Pita','🧣 Syal','⌚ Jam Tangan','🌂 Payung'];
-let secret=null,tries=6;
-function fillSel(id,items){$(id).innerHTML=items.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}
-function startShop(){secret={hat:Math.floor(Math.random()*5),color:Math.floor(Math.random()*5),acc:Math.floor(Math.random()*5)};
- tries=6;$('tries').textContent=tries;$('shopHistory').innerHTML='';
- $('wornHat').textContent='❓';$('wornAcc').textContent='❓';
- fillSel('gHat',HATS);fillSel('gColor',COLORS);fillSel('gAcc',ACCS)}
-function guessShop(){if(tries<=0)return toast('Tebakan habis, mulai Purble baru ya');
- const g={hat:+$('gHat').value,color:+$('gColor').value,acc:+$('gAcc').value};
- tries--;$('tries').textContent=tries;
- const mark=(ok)=>ok?'✅':'❌';
- const row=document.createElement('div');row.className='hrow';
- row.innerHTML=`${HATS[g.hat]} ${mark(g.hat===secret.hat)} &nbsp;•&nbsp; ${COLORS[g.color]} ${mark(g.color===secret.color)} &nbsp;•&nbsp; ${ACCS[g.acc]} ${mark(g.acc===secret.acc)}`;
- $('shopHistory').prepend(row);
- if(g.hat===secret.hat)$('wornHat').textContent=HATS[secret.hat].split(' ')[0];
- if(g.acc===secret.acc)$('wornAcc').textContent=ACCS[secret.acc].split(' ')[0];
- if(g.hat===secret.hat&&g.color===secret.color&&g.acc===secret.acc){
-  confetti();toast('🎉 Ketebak! Si Purble senang pakaiannya ketemu')}
- else if(tries===0)toast('Yah, habis. Rahasianya: '+HATS[secret.hat]+', '+COLORS[secret.color]+', '+ACCS[secret.acc]);
- else toast('Belum semua benar, coba lagi!')}
-startShop();
-</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script></body></html>
+// ---------- Confetti partikel 3D ----------
+const confetti = [];
+const WARNA_CONFETTI = [0xec4899, 0xfacc15, 0x34d399, 0x38bdf8, 0xfb923c, 0xa78bfa];
+for (let i = 0; i < 160; i++) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.02),
+    new THREE.MeshBasicMaterial({ color: WARNA_CONFETTI[i % WARNA_CONFETTI.length], side: THREE.DoubleSide }));
+  m.visible = false;
+  scene.add(m);
+  confetti.push({ m, vel: new THREE.Vector3(), putar: new THREE.Vector3(), hidup: 0 });
+}
+function ledakkanConfetti(posisi, jumlah = 70) {
+  let n = 0;
+  for (const c of confetti) {
+    if (c.hidup > 0) continue;
+    c.m.position.copy(posisi);
+    c.vel.set((Math.random() - 0.5) * 7, 5 + Math.random() * 5, (Math.random() - 0.5) * 7);
+    c.putar.set(Math.random() * 9, Math.random() * 9, Math.random() * 9);
+    c.hidup = 1.8 + Math.random() * 0.7;
+    c.m.visible = true;
+    if (++n >= jumlah) break;
+  }
+}
+function perbaruiConfetti(dt) {
+  for (const c of confetti) {
+    if (c.hidup <= 0) continue;
+    c.hidup -= dt;
+    c.vel.y -= 9.5 * dt;
+    c.vel.multiplyScalar(1 - 0.7 * dt);
+    c.m.position.addScaledVector(c.vel, dt);
+    c.m.rotation.x += c.putar.x * dt;
+    c.m.rotation.y += c.putar.y * dt;
+    c.m.rotation.z += c.putar.z * dt;
+    if (c.hidup <= 0) c.m.visible = false;
+  }
+}
+
+// ---------- Suara sederhana (WebAudio oscillator) ----------
+let audioCtx = null, suaraMati = false;
+function bunyi(frekuensi, durasi = 0.15, jenis = 'sine', tunda = 0, volume = 0.16) {
+  if (suaraMati) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime + tunda;
+    const osk = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osk.type = jenis; osk.frequency.setValueAtTime(frekuensi, t);
+    gain.gain.setValueAtTime(volume, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + durasi);
+    osk.connect(gain).connect(audioCtx.destination);
+    osk.start(t); osk.stop(t + durasi + 0.05);
+  } catch (e) { /* audio tidak tersedia, abaikan */ }
+}
+const suaraKlik  = () => bunyi(660, 0.08, 'triangle');
+const suaraBenar = () => { bunyi(784, 0.14, 'sine'); bunyi(1047, 0.2, 'sine', 0.1); };
+const suaraSalah = () => bunyi(220, 0.25, 'sawtooth', 0, 0.07);
+const suaraMenang = () => [523, 659, 784, 1047].forEach((f, i) => bunyi(f, 0.28, 'triangle', i * 0.13, 0.18));
+document.getElementById('btnSuara').addEventListener('click', (e) => {
+  suaraMati = !suaraMati;
+  e.currentTarget.textContent = suaraMati ? '🔇' : '🔊';
+  if (!suaraMati) suaraKlik();
+});
+// ============================================================
+// 1) RUMAH BERMAIN (halaman utama)
+// ============================================================
+const grupRumah = new THREE.Group();
+scene.add(grupRumah);
+const pintuKlik = []; // objek yang bisa diklik untuk masuk ruangan
+const awanList = [];
+
+function bangunRumah() {
+  // Tanah & halaman rumput
+  const tanah = new THREE.Mesh(new THREE.CircleGeometry(17, 48), mat(0x86efac, 0.9));
+  tanah.rotation.x = -Math.PI / 2; tanah.receiveShadow = true;
+  grupRumah.add(tanah);
+  const jalan = kotak(3.4, 0.06, 9, 0xfde68a, 0, 0.03, 8.5);
+  grupRumah.add(jalan);
+  for (let i = 0; i < 5; i++) grupRumah.add(silinder(0.55, 0.55, 0.09, 0xfbcfe8, (i % 2 ? 0.5 : -0.5), 0.05, 5.6 + i * 1.5));
+
+  // Badan rumah pastel
+  grupRumah.add(kotak(11, 5.6, 7, 0xfff1f2, 0, 2.8, -1));
+  grupRumah.add(kotak(11.4, 0.5, 7.4, 0xf9a8d4, 0, 0.25, -1));
+  // Atap ungu (prisma segitiga dari silinder 3 sisi)
+  const atap = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, 12, 3, 1), mat(0x8b5cf6, 0.55));
+  atap.rotation.z = Math.PI / 2; atap.rotation.y = Math.PI;
+  atap.position.set(0, 7.1, -1); atap.scale.set(1, 1, 0.72);
+  atap.castShadow = true;
+  grupRumah.add(atap);
+  // Cerobong + asap
+  grupRumah.add(kotak(0.9, 2.2, 0.9, 0xfda4af, 3.6, 8.2, -1.6));
+  grupRumah.add(kotak(1.15, 0.3, 1.15, 0xbe185d, 3.6, 9.35, -1.6));
+  for (let i = 0; i < 3; i++) {
+    const asap = bola(0.32 + i * 0.14, 0xffffff, 3.6 + i * 0.35, 9.9 + i * 0.55, -1.6);
+    asap.material = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.75 - i * 0.18, roughness: 1 });
+    grupRumah.add(asap);
+  }
+  // Jendela bulat di loteng
+  const jendelaLoteng = silinder(0.75, 0.75, 0.18, 0x7dd3fc, 0, 6.6, 2.45);
+  jendelaLoteng.rotation.x = Math.PI / 2;
+  const bingkaiLoteng = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.1, 10, 36), mat(0xffffff));
+  bingkaiLoteng.position.set(0, 6.6, 2.55);
+  grupRumah.add(jendelaLoteng, bingkaiLoteng);
+  // Jendela kotak kiri-kanan
+  for (const sx of [-4.4, 4.4]) {
+    grupRumah.add(kotak(1.5, 1.7, 0.16, 0xffffff, sx, 3.9, 2.55));
+    grupRumah.add(kotak(1.25, 1.45, 0.2, 0xbae6fd, sx, 3.9, 2.56));
+    grupRumah.add(kotak(0.09, 1.45, 0.22, 0xffffff, sx, 3.9, 2.57));
+    grupRumah.add(kotak(1.25, 0.09, 0.22, 0xffffff, sx, 3.9, 2.57));
+    // Pot bunga di bawah jendela
+    grupRumah.add(kotak(1.6, 0.4, 0.5, 0xfb923c, sx, 2.85, 2.75));
+    for (let i = -1; i <= 1; i++) grupRumah.add(bola(0.2, [0xec4899, 0xfacc15, 0xa78bfa][i + 1], sx + i * 0.45, 3.18, 2.8));
+  }
+
+  // Tiga pintu ruangan berwarna + papan nama
+  const pintuData = [
+    { ruangan: 'pairs', nama: 'Purble Pairs', warna: 0xec4899, teks: '#ec4899', x: -3.3 },
+    { ruangan: 'shop',  nama: 'Purble Shop',  warna: 0x3b82f6, teks: '#3b82f6', x: 0 },
+    { ruangan: 'cakes', nama: 'Comfy Cakes',  warna: 0xf97316, teks: '#f97316', x: 3.3 },
+  ];
+  for (const p of pintuData) {
+    const grupPintu = new THREE.Group();
+    grupPintu.position.set(p.x, 0, 2.55);
+    grupPintu.add(kotak(1.9, 3.3, 0.22, 0xffffff, 0, 1.65, 0));
+    const daun = kotak(1.6, 3.05, 0.26, p.warna, 0, 1.53, 0.04);
+    daun.userData.ruangan = p.ruangan;
+    grupPintu.add(daun);
+    // Jendela kecil + gagang pintu
+    grupPintu.add(silinder(0.34, 0.34, 0.1, 0xe0f2fe, 0, 2.35, 0.2)).children;
+    const jendelaPintu = grupPintu.children[grupPintu.children.length - 1];
+    jendelaPintu.rotation.x = Math.PI / 2;
+    grupPintu.add(bola(0.11, 0xfacc15, 0.55, 1.45, 0.24));
+    // Papan nama di atas pintu
+    const papan = new THREE.Mesh(
+      new THREE.BoxGeometry(2.7, 0.85, 0.14),
+      [mat(0xffffff), mat(0xffffff), mat(0xffffff), mat(0xffffff),
+       new THREE.MeshStandardMaterial({ map: teksturPapan(p.nama, p.teks), roughness: 0.5 }),
+       mat(0xffffff)]
+    );
+    papan.position.set(0, 3.85, 0.15);
+    papan.castShadow = true;
+    papan.userData.ruangan = p.ruangan;
+    grupPintu.add(papan);
+    grupRumah.add(grupPintu);
+    pintuKlik.push(daun, papan);
+  }
+
+  // Pagar putih mengelilingi halaman depan
+  for (let x = -9; x <= 9; x += 1.2) {
+    if (Math.abs(x) < 1.9) continue; // celah gerbang
+    grupRumah.add(kotak(0.16, 1.05, 0.08, 0xffffff, x, 0.52, 11.5));
+    grupRumah.add(kerucut(0.13, 0.28, 0xffffff, x, 1.18, 11.5, 4));
+  }
+  grupRumah.add(kotak(7.4, 0.12, 0.06, 0xffffff, -5.5, 0.78, 11.5));
+  grupRumah.add(kotak(7.4, 0.12, 0.06, 0xffffff, 5.5, 0.78, 11.5));
+
+  // Pohon-pohon
+  const posisiPohon = [[-8.5, 4], [8.5, 3], [-7.5, -4.5], [8, -5], [-10.5, -1], [11, 6]];
+  for (const [x, z] of posisiPohon) {
+    const pohon = new THREE.Group();
+    pohon.position.set(x, 0, z);
+    pohon.add(silinder(0.28, 0.4, 1.9, 0x92400e, 0, 0.95, 0));
+    pohon.add(bola(1.45, 0x4ade80, 0, 2.9, 0));
+    pohon.add(bola(1.0, 0x22c55e, -0.95, 2.3, 0.3));
+    pohon.add(bola(1.0, 0x86efac, 0.95, 2.4, -0.2));
+    for (let i = 0; i < 5; i++)
+      pohon.add(bola(0.16, 0xef4444, Math.sin(i * 2.4) * 1.25, 2.5 + (i % 3) * 0.5, Math.cos(i * 2.4) * 1.25));
+    grupRumah.add(pohon);
+  }
+  // Semak bunga & jamur lucu
+  for (let i = 0; i < 14; i++) {
+    const sudut = (i / 14) * Math.PI * 2;
+    const r = 12.5 + (i % 3);
+    grupRumah.add(bola(0.55, 0x4ade80, Math.cos(sudut) * r, 0.4, Math.sin(sudut) * r * 0.8 + 2));
+    grupRumah.add(bola(0.16, WARNA_CONFETTI[i % 6], Math.cos(sudut) * r, 0.85, Math.sin(sudut) * r * 0.8 + 2));
+  }
+  // Matahari tersenyum
+  const grupMatahari = new THREE.Group();
+  grupMatahari.position.set(-15, 13, -14);
+  const inti = bola(2.1, 0xfde047, 0, 0, 0);
+  inti.material = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+  grupMatahari.add(inti);
+  for (let i = 0; i < 8; i++) {
+    const sinar = kerucut(0.42, 1.7, 0xfacc15, Math.cos(i * Math.PI / 4) * 3.1, Math.sin(i * Math.PI / 4) * 3.1, 0);
+    sinar.material = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+    sinar.rotation.z = i * Math.PI / 4 - Math.PI / 2;
+    grupMatahari.add(sinar);
+  }
+  grupRumah.add(grupMatahari);
+  grupRumah.userData.matahari = grupMatahari;
+  // Awan bergerak
+  for (let i = 0; i < 6; i++) {
+    const awan = new THREE.Group();
+    const bahanAwan = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.95 });
+    for (const [dx, dy, r] of [[0, 0, 1.15], [-1.15, -0.18, 0.85], [1.15, -0.15, 0.9], [0.4, 0.45, 0.8]]) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), bahanAwan);
+      b.position.set(dx, dy, 0); b.scale.y = 0.72;
+      awan.add(b);
+    }
+    awan.position.set(-22 + i * 8.5, 11.5 + (i % 3) * 1.6, -13 - (i % 2) * 5);
+    awan.userData.kecepatan = 0.35 + (i % 3) * 0.18;
+    grupRumah.add(awan);
+    awanList.push(awan);
+  }
+  // Blob penghuni halaman (melambai)
+  const blobRumah = buatBlob('pita');
+  blobRumah.grup.position.set(-4.6, 0, 7.6);
+  blobRumah.grup.rotation.y = 0.5;
+  blobRumah.melambai = true;
+  grupRumah.add(blobRumah.grup);
+  const blobRumah2 = buatBlob('koki', 0xfda4af);
+  blobRumah2.grup.position.set(5.2, 0, 8.4);
+  blobRumah2.grup.rotation.y = -0.45;
+  blobRumah2.grup.scale.setScalar(0.82);
+  grupRumah.add(blobRumah2.grup);
+}
+bangunRumah();
+
+// Interior ruangan generik: lantai kayu + dinding pastel
+function buatRuangan(posisi, warnaDinding, warnaLantai = 0xd6a35c) {
+  const g = new THREE.Group();
+  g.position.copy(posisi);
+  const lantai = kotak(20, 0.25, 16, warnaLantai, 0, -0.12, 0);
+  lantai.receiveShadow = true;
+  g.add(lantai);
+  // Garis papan lantai
+  for (let i = -4; i <= 4; i++) g.add(kotak(20, 0.02, 0.07, 0xb97f3e, 0, 0.01, i * 1.8));
+  g.add(kotak(20, 10, 0.4, warnaDinding, 0, 5, -6));
+  g.add(kotak(0.4, 10, 16, warnaDinding, -9.8, 5, 0));
+  g.add(kotak(0.4, 10, 16, warnaDinding, 9.8, 5, 0));
+  // Karpet bundar
+  const karpet = silinder(3.4, 3.4, 0.06, 0xffffff, 0, 0.03, 1.2, 40);
+  g.add(karpet);
+  scene.add(g);
+  return g;
+}
+// ============================================================
+// 2) PURBLE PAIRS 3D — kartu flip di atas meja
+// ============================================================
+const grupPairs = buatRuangan(AREA.pairs, 0xfce7f3);
+const blobPairs = buatBlob('pita');
+blobPairs.grup.position.set(5.6, 0, 2.2);
+blobPairs.grup.rotation.y = -0.5;
+grupPairs.add(blobPairs.grup);
+
+// Simbol kartu digambar di canvas
+function teksturSimbol(jenis) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = '#f9a8d4'; g.lineWidth = 14;
+  g.beginPath(); g.roundRect(10, 10, 236, 236, 34); g.stroke();
+  g.save(); g.translate(128, 128);
+  if (jenis === 'bintang') {
+    g.fillStyle = '#facc15'; g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 42 : 92, a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+      g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r);
+    }
+    g.closePath(); g.fill();
+  } else if (jenis === 'hati') {
+    g.fillStyle = '#ec4899'; g.beginPath();
+    g.moveTo(0, 78);
+    g.bezierCurveTo(-105, 5, -72, -88, 0, -38);
+    g.bezierCurveTo(72, -88, 105, 5, 0, 78);
+    g.fill();
+  } else if (jenis === 'bunga') {
+    g.fillStyle = '#a78bfa';
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      g.beginPath(); g.ellipse(Math.cos(a) * 52, Math.sin(a) * 52, 42, 30, a, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = '#facc15'; g.beginPath(); g.arc(0, 0, 34, 0, Math.PI * 2); g.fill();
+  } else if (jenis === 'matahari') {
+    g.strokeStyle = '#fb923c'; g.lineWidth = 15; g.lineCap = 'round';
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      g.beginPath(); g.moveTo(Math.cos(a) * 66, Math.sin(a) * 66); g.lineTo(Math.cos(a) * 96, Math.sin(a) * 96); g.stroke();
+    }
+    g.fillStyle = '#fde047'; g.beginPath(); g.arc(0, 0, 56, 0, Math.PI * 2); g.fill();
+  } else if (jenis === 'bulan') {
+    g.fillStyle = '#38bdf8'; g.beginPath(); g.arc(-8, 0, 82, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(38, -26, 72, 0, Math.PI * 2); g.fill();
+  } else { // pelangi
+    const warna = ['#ef4444', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#a78bfa'];
+    warna.forEach((w, i) => {
+      g.strokeStyle = w; g.lineWidth = 17;
+      g.beginPath(); g.arc(0, 62, 96 - i * 17, Math.PI, 0); g.stroke();
+    });
+    g.fillStyle = '#e0f2fe';
+    g.beginPath(); g.arc(-88, 66, 30, 0, Math.PI * 2); g.arc(88, 66, 30, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function teksturPunggungKartu() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 256, 256);
+  grad.addColorStop(0, '#ec4899'); grad.addColorStop(1, '#8b5cf6');
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = 'rgba(255,255,255,.85)';
+  g.font = '800 120px Poppins, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('?', 128, 138);
+  g.strokeStyle = '#ffffff'; g.lineWidth = 12;
+  g.beginPath(); g.roundRect(12, 12, 232, 232, 32); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const SIMBOL = ['bintang', 'hati', 'bunga', 'matahari', 'bulan', 'pelangi'];
+const kartuList = [];
+let pairsLangkah = 0, pairsKetemu = 0, kartuTerbuka = [], pairsKunci = false;
+
+function bangunPairs() {
+  // Meja kayu
+  grupPairs.add(kotak(9.6, 0.35, 5.6, 0xb45309, -0.8, 1.55, 0.4));
+  for (const [x, z] of [[-5, -1.9], [3.4, -1.9], [-5, 2.7], [3.4, 2.7]])
+    grupPairs.add(kotak(0.4, 1.55, 0.4, 0x92400e, x, 0.78, z));
+  // Hiasan dinding: bingkai gambar
+  for (let i = 0; i < 3; i++) {
+    grupPairs.add(kotak(1.9, 1.9, 0.14, 0xffffff, -5 + i * 4.6, 6.4, -5.75));
+    const gambar = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6),
+      new THREE.MeshStandardMaterial({ map: teksturSimbol(SIMBOL[i * 2]), roughness: 0.6 }));
+    gambar.position.set(-5 + i * 4.6, 6.4, -5.66);
+    grupPairs.add(gambar);
+  }
+  const bahanPunggung = new THREE.MeshStandardMaterial({ map: teksturPunggungKartu(), roughness: 0.5 });
+  const bahanSisi = mat(0xfdf2f8, 0.5);
+  for (let i = 0; i < 12; i++) {
+    const pivot = new THREE.Group();
+    const kolom = i % 4, baris = Math.floor(i / 4);
+    pivot.position.set(-4.35 + kolom * 2.35, 2.55 + (1 - baris) * 0.12, -1.15 + baris * 1.55);
+    const kartu = new THREE.Mesh(new THREE.BoxGeometry(1.7, 2.15, 0.09),
+      [bahanSisi, bahanSisi, bahanSisi, bahanSisi, bahanPunggung, bahanPunggung]);
+    kartu.castShadow = true;
+    kartu.userData.indeksKartu = i;
+    pivot.add(kartu);
+    pivot.rotation.y = 0; // mulai tertutup, punggung kartu menghadap kamera
+    grupPairs.add(pivot);
+    kartuList.push({ pivot, kartu, simbol: null, terbuka: false, cocok: false, targetPutar: 0 });
+  }
+}
+bangunPairs();
+
+function acak(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function mulaiPairs() {
+  const susunan = acak([...SIMBOL, ...SIMBOL]);
+  pairsLangkah = 0; pairsKetemu = 0; kartuTerbuka = []; pairsKunci = false;
+  kartuList.forEach((k, i) => {
+    k.simbol = susunan[i]; k.terbuka = false; k.cocok = false;
+    k.targetPutar = 0; k.pivot.rotation.y = 0;
+    k.pivot.position.y = 2.55 + (1 - Math.floor(i / 4)) * 0.12;
+    // Sisi -z box = simbol; terlihat setelah kartu flip rotationY ke PI
+    k.kartu.material[5] = new THREE.MeshStandardMaterial({ map: teksturSimbol(k.simbol), roughness: 0.5 });
+  });
+  perbaruiInfoPairs();
+}
+function perbaruiInfoPairs() {
+  document.getElementById('pairsLangkah').textContent = pairsLangkah;
+  document.getElementById('pairsKetemu').textContent = pairsKetemu;
+}
+function klikKartu(indeks) {
+  const k = kartuList[indeks];
+  if (pairsKunci || k.terbuka || k.cocok) return;
+  suaraKlik();
+  k.terbuka = true;
+  k.targetPutar = Math.PI;
+  kartuTerbuka.push(k);
+  if (kartuTerbuka.length < 2) return;
+  pairsLangkah++;
+  perbaruiInfoPairs();
+  const [a, b] = kartuTerbuka;
+  kartuTerbuka = [];
+  if (a.simbol === b.simbol) {
+    a.cocok = b.cocok = true;
+    pairsKetemu++;
+    perbaruiInfoPairs();
+    suaraBenar();
+    blobPairs.senangSampai = waktu + 1.2;
+    const pos = new THREE.Vector3();
+    a.pivot.getWorldPosition(pos); pos.y += 1.4;
+    ledakkanConfetti(pos, 45);
+    if (pairsKetemu === 6) {
+      setTimeout(() => tampilOverlay('🎉', 'Semua Pasangan Ketemu!',
+        `Kamu menyelesaikan Purble Pairs dalam ${pairsLangkah} langkah. Hebat!`, 'pairs'), 900);
+      suaraMenang();
+      const posBlob = new THREE.Vector3();
+      blobPairs.grup.getWorldPosition(posBlob); posBlob.y += 2.4;
+      ledakkanConfetti(posBlob, 90);
+    }
+  } else {
+    pairsKunci = true;
+    setTimeout(() => {
+      a.terbuka = b.terbuka = false;
+      a.targetPutar = b.targetPutar = 0;
+      pairsKunci = false;
+    }, 1000);
+  }
+}
+// ============================================================
+// 3) PURBLE SHOP 3D — tebak pola warna (Mastermind)
+// ============================================================
+const grupShop = buatRuangan(AREA.shop, 0xdbeafe);
+const blobShop = buatBlob('kacamata');
+blobShop.grup.position.set(0, 0.55, 0.6);
+blobShop.grup.scale.setScalar(1.35);
+grupShop.add(blobShop.grup);
+// Panggung bundar untuk blob
+grupShop.add(silinder(2.3, 2.6, 0.55, 0x93c5fd, 0, 0.28, 0.6, 40));
+grupShop.add(silinder(2.05, 2.05, 0.1, 0xeff6ff, 0, 0.58, 0.6, 40));
+
+function bangunShop() {
+  // Rak warna-warni di belakang
+  const warnaRak = [0xef4444, 0xf97316, 0xfacc15, 0x4ade80, 0x38bdf8, 0xa78bfa];
+  for (let tingkat = 0; tingkat < 3; tingkat++) {
+    const y = 2.2 + tingkat * 1.9;
+    grupShop.add(kotak(13, 0.28, 1.1, 0xffffff, 0, y, -5.2));
+    for (let i = 0; i < 8; i++) {
+      const x = -5.6 + i * 1.6;
+      const warna = warnaRak[(i + tingkat * 2) % 6];
+      if ((i + tingkat) % 3 === 0) grupShop.add(bola(0.52, warna, x, y + 0.68, -5.2));
+      else if ((i + tingkat) % 3 === 1) grupShop.add(kerucut(0.55, 1.15, warna, x, y + 0.72, -5.2));
+      else grupShop.add(kotak(0.85, 0.95, 0.85, warna, x, y + 0.62, -5.2));
+    }
+  }
+  grupShop.add(kotak(0.35, 6.4, 1.1, 0xbfdbfe, -6.6, 3.2, -5.2));
+  grupShop.add(kotak(0.35, 6.4, 1.1, 0xbfdbfe, 6.6, 3.2, -5.2));
+  // Lampu gantung
+  for (const x of [-4.5, 0, 4.5]) {
+    grupShop.add(silinder(0.04, 0.04, 1.6, 0x6b7280, x, 8.6, 0.5));
+    grupShop.add(kerucut(0.65, 0.7, 0xfacc15, x, 7.65, 0.5));
+    const bohlam = bola(0.24, 0xfff7cc, x, 7.35, 0.5);
+    bohlam.material = new THREE.MeshBasicMaterial({ color: 0xfff2b0 });
+    grupShop.add(bohlam);
+  }
+  // Papan nama toko
+  const papan = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.5, 0.16),
+    [mat(0xffffff), mat(0xffffff), mat(0xffffff), mat(0xffffff),
+     new THREE.MeshStandardMaterial({ map: teksturPapan('Purble Shop', '#3b82f6'), roughness: 0.5 }),
+     mat(0xffffff)]);
+  papan.position.set(0, 8.6, -5.6);
+  grupShop.add(papan);
+}
+bangunShop();
+
+const WARNA_SHOP = [
+  { nama: 'Merah',  hex: '#ef4444', tiga: 0xef4444 },
+  { nama: 'Oranye', hex: '#f97316', tiga: 0xf97316 },
+  { nama: 'Kuning', hex: '#eab308', tiga: 0xfacc15 },
+  { nama: 'Hijau',  hex: '#22c55e', tiga: 0x22c55e },
+  { nama: 'Biru',   hex: '#3b82f6', tiga: 0x3b82f6 },
+  { nama: 'Ungu',   hex: '#a855f7', tiga: 0xa855f7 },
+];
+let shopRahasia = [], shopPilihan = [null, null, null, null], shopSlotAktif = 0, shopTebakan = 0, shopSelesai = false;
+
+const elSlot = document.getElementById('shopSlot');
+const elPalet = document.getElementById('shopPalet');
+const elRiwayat = document.getElementById('riwayat');
+for (let i = 0; i < 4; i++) {
+  const b = document.createElement('button');
+  b.className = 'slot'; b.setAttribute('aria-label', 'Slot ' + (i + 1));
+  b.addEventListener('click', () => { shopSlotAktif = i; suaraKlik(); gambarSlotShop(); });
+  elSlot.appendChild(b);
+}
+WARNA_SHOP.forEach((w, i) => {
+  const b = document.createElement('button');
+  b.className = 'warnaBtn'; b.style.background = w.hex; b.title = w.nama;
+  b.setAttribute('aria-label', w.nama);
+  b.addEventListener('click', () => {
+    if (shopSelesai) return;
+    suaraKlik();
+    shopPilihan[shopSlotAktif] = i;
+    // Maju ke slot kosong berikutnya
+    const kosong = shopPilihan.findIndex(v => v === null);
+    if (kosong !== -1) shopSlotAktif = kosong;
+    gambarSlotShop();
+  });
+  elPalet.appendChild(b);
+});
+function gambarSlotShop() {
+  [...elSlot.children].forEach((el, i) => {
+    el.classList.toggle('dipilih', i === shopSlotAktif);
+    const v = shopPilihan[i];
+    el.style.background = v === null ? '#f9fafb' : WARNA_SHOP[v].hex;
+    el.style.borderColor = i === shopSlotAktif ? '#7c3aed' : (v === null ? '#d1d5db' : '#ffffff');
+    el.style.borderStyle = v === null ? 'dashed' : 'solid';
+  });
+  document.getElementById('shopSisa').textContent = shopTebakan;
+}
+function mulaiShop() {
+  // Pola rahasia 4 warna berbeda dari 6 warna
+  shopRahasia = acak([0, 1, 2, 3, 4, 5]).slice(0, 4);
+  shopPilihan = [null, null, null, null];
+  shopSlotAktif = 0; shopTebakan = 0; shopSelesai = false;
+  elRiwayat.innerHTML = '';
+  gambarSlotShop();
+  warnaiTopiShop(0x3b82f6);
+}
+function warnaiTopiShop(warnaTiga) {
+  if (blobShop.topiShop) blobShop.topiShop.userData.bahan.forEach(b => b.color.setHex(warnaTiga));
+}
+document.getElementById('btnCekShop').addEventListener('click', () => {
+  if (shopSelesai) return;
+  if (shopPilihan.includes(null)) { suaraSalah(); return; }
+  shopTebakan++;
+  // Hitung petunjuk: hitam = posisi+warna benar, putih = warna benar posisi salah
+  let hitam = 0;
+  const sisaRahasia = [], sisaTebakan = [];
+  for (let i = 0; i < 4; i++) {
+    if (shopPilihan[i] === shopRahasia[i]) hitam++;
+    else { sisaRahasia.push(shopRahasia[i]); sisaTebakan.push(shopPilihan[i]); }
+  }
+  let putih = 0;
+  for (const v of sisaTebakan) {
+    const idx = sisaRahasia.indexOf(v);
+    if (idx !== -1) { putih++; sisaRahasia.splice(idx, 1); }
+  }
+  // Riwayat tebakan
+  const baris = document.createElement('div');
+  baris.className = 'tebakan';
+  baris.innerHTML = `<span>#${shopTebakan}</span>` +
+    shopPilihan.map(v => `<span class="titikWarna" style="background:${WARNA_SHOP[v].hex}"></span>`).join('') +
+    `<span class="petunjuk">${'<span class="hitam"></span>'.repeat(hitam)}${'<span></span>'.repeat(putih)}</span>` +
+    `<span>${hitam} tepat, ${putih} geser</span>`;
+  elRiwayat.prepend(baris);
+  // Topi blob mengikuti warna slot pertama tebakan
+  warnaiTopiShop(WARNA_SHOP[shopPilihan[0]].tiga);
+  gambarSlotShop();
+  if (hitam === 4) {
+    shopSelesai = true;
+    suaraMenang();
+    blobShop.senangSampai = waktu + 2;
+    const pos = new THREE.Vector3();
+    blobShop.grup.getWorldPosition(pos); pos.y += 3;
+    ledakkanConfetti(pos, 100);
+    setTimeout(() => tampilOverlay('🎩', 'Pola Ketemu!',
+      `Kamu menebak pola rahasia dalam ${shopTebakan} tebakan. Blob-nya senang sekali!`, 'shop'), 800);
+  } else if (shopTebakan >= 8) {
+    shopSelesai = true;
+    suaraSalah();
+    const jawaban = shopRahasia.map(v => WARNA_SHOP[v].nama).join(' – ');
+    setTimeout(() => tampilOverlay('😢', 'Tebakan Habis',
+      `Pola rahasianya adalah: ${jawaban}. Coba lagi ya!`, 'shop'), 600);
+  } else {
+    if (hitam > 0) suaraBenar(); else suaraKlik();
+    blobShop.senangSampai = waktu + 0.6;
+    shopPilihan = [null, null, null, null];
+    shopSlotAktif = 0;
+    gambarSlotShop();
+  }
+});
+// ============================================================
+// 4) COMFY CAKES 3D — dapur kue + ban berjalan
+// ============================================================
+const grupCakes = buatRuangan(AREA.cakes, 0xffedd5);
+const blobCakes = buatBlob('koki');
+blobCakes.grup.position.set(5.9, 0, 3.4);
+blobCakes.grup.rotation.y = -0.55;
+grupCakes.add(blobCakes.grup);
+
+let teksturBan = null, rolBan = [];
+function bangunCakes() {
+  // Dinding dapur: rak + oven
+  grupCakes.add(kotak(5.2, 4.6, 1.4, 0x9ca3af, -6.4, 2.3, -5));
+  grupCakes.add(kotak(3.6, 2.4, 0.2, 0x374151, -6.4, 1.9, -4.25));
+  grupCakes.add(kotak(3.1, 1.9, 0.1, 0xf97316, -6.4, 1.9, -4.15));
+  for (let i = 0; i < 4; i++) grupCakes.add(bola(0.17, 0x1f2937, -7.9 + i * 1.0, 3.85, -4.2));
+  grupCakes.add(kotak(5.2, 0.3, 1.5, 0x6b7280, -6.4, 4.75, -5));
+  for (let tingkat = 0; tingkat < 2; tingkat++) {
+    const y = 3.4 + tingkat * 2.1;
+    grupCakes.add(kotak(7.5, 0.26, 1.1, 0xffffff, 4.6, y, -5.3));
+    for (let i = 0; i < 6; i++) {
+      const warna = WARNA_CONFETTI[(i + tingkat * 3) % 6];
+      grupCakes.add(silinder(0.34, 0.38, 0.85, warna, 1.6 + i * 1.2, y + 0.56, -5.3));
+      grupCakes.add(silinder(0.4, 0.4, 0.14, 0xffffff, 1.6 + i * 1.2, y + 1.05, -5.3));
+    }
+  }
+  // Papan nama dapur
+  const papan = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.5, 0.16),
+    [mat(0xffffff), mat(0xffffff), mat(0xffffff), mat(0xffffff),
+     new THREE.MeshStandardMaterial({ map: teksturPapan('Comfy Cakes', '#f97316'), roughness: 0.5 }),
+     mat(0xffffff)]);
+  papan.position.set(0.6, 8.3, -5.6);
+  grupCakes.add(papan);
+  // Ban berjalan (conveyor)
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const g = c.getContext('2d');
+  g.fillStyle = '#374151'; g.fillRect(0, 0, 256, 64);
+  g.fillStyle = '#facc15';
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(i * 64 + 32, 32); g.rotate(0.5); g.fillRect(-7, -40, 14, 80); g.restore(); }
+  teksturBan = new THREE.CanvasTexture(c);
+  teksturBan.wrapS = teksturBan.wrapT = THREE.RepeatWrapping;
+  teksturBan.repeat.set(5, 1);
+  teksturBan.colorSpace = THREE.SRGBColorSpace;
+  const ban = new THREE.Mesh(new THREE.BoxGeometry(13, 0.32, 2.6),
+    new THREE.MeshStandardMaterial({ map: teksturBan, roughness: 0.8 }));
+  ban.position.set(-0.6, 1.72, 1.4); ban.castShadow = true; ban.receiveShadow = true;
+  grupCakes.add(ban);
+  grupCakes.add(kotak(13.3, 0.5, 0.22, 0x9ca3af, -0.6, 1.55, 2.82));
+  grupCakes.add(kotak(13.3, 0.5, 0.22, 0x9ca3af, -0.6, 1.55, -0.02));
+  for (const x of [-6.4, -3, 0.4, 3.8, 5.6]) {
+    grupCakes.add(kotak(0.35, 1.55, 2.4, 0x6b7280, x, 0.78, 1.4));
+  }
+  rolBan = [];
+  for (let i = 0; i < 9; i++) {
+    const rol = silinder(0.3, 0.3, 2.5, 0xd1d5db, -6.2 + i * 1.42, 1.42, 1.4);
+    rol.rotation.x = Math.PI / 2;
+    grupCakes.add(rol);
+    rolBan.push(rol);
+  }
+  // Tempat sampah untuk kue salah
+  const sampah = silinder(0.85, 0.65, 1.7, 0x6b7280, 7.6, 0.85, 1.4);
+  grupCakes.add(sampah);
+  grupCakes.add(silinder(0.92, 0.92, 0.16, 0x4b5563, 7.6, 1.75, 1.4));
+  // Lampu gantung hangat
+  for (const x of [-4.5, 0.5, 5]) {
+    grupCakes.add(silinder(0.04, 0.04, 1.6, 0x6b7280, x, 8.6, 1.2));
+    grupCakes.add(kerucut(0.7, 0.75, 0xfb923c, x, 7.6, 1.2));
+    const bohlam = bola(0.25, 0xfff7cc, x, 7.3, 1.2);
+    bohlam.material = new THREE.MeshBasicMaterial({ color: 0xfff2b0 });
+    grupCakes.add(bohlam);
+  }
+}
+bangunCakes();
+
+// Pilihan kue
+const PILIHAN_KUE = [
+  { kunci: 'bentuk', label: 'Loyang', opsi: [
+    { nilai: 'bulat', nama: '⭕ Bulat' }, { nilai: 'kotak', nama: '⬜ Kotak' } ] },
+  { kunci: 'rasa', label: 'Rasa', opsi: [
+    { nilai: 'coklat', nama: '🍫 Coklat', warna: 0x7c4a2d },
+    { nilai: 'stroberi', nama: '🍓 Stroberi', warna: 0xf9a8d4 },
+    { nilai: 'vanila', nama: '🍦 Vanila', warna: 0xfde68a },
+    { nilai: 'matcha', nama: '🍵 Matcha', warna: 0x86efac } ] },
+  { kunci: 'icing', label: 'Icing', opsi: [
+    { nilai: 'putih', nama: '🤍 Putih', warna: 0xffffff },
+    { nilai: 'pink', nama: '🩷 Pink', warna: 0xec4899 },
+    { nilai: 'biru', nama: '🩵 Biru', warna: 0x38bdf8 },
+    { nilai: 'ungu', nama: '💜 Ungu', warna: 0xa78bfa } ] },
+  { kunci: 'topping', label: 'Topping', opsi: [
+    { nilai: 'ceri', nama: '🍒 Ceri' }, { nilai: 'taburan', nama: '🌈 Taburan' },
+    { nilai: 'coklatChip', nama: '🍪 Choco Chip' }, { nilai: 'tanpa', nama: '🚫 Tanpa' } ] },
+];
+let kuePilihan = { bentuk: 'bulat', rasa: 'coklat', icing: 'pink', topping: 'ceri' };
+let pesanan = null, cakesSkor = 0, cakesBenar = 0, cakesSibuk = false;
+let grupKue = null, animasiKue = null; // {jenis:'pergi'|'sampah'|'goyang', t}
+
+function warnaOpsi(kunci, nilai) {
+  const grup = PILIHAN_KUE.find(p => p.kunci === kunci);
+  const opsi = grup.opsi.find(o => o.nilai === nilai);
+  return opsi.warna !== undefined ? opsi.warna : 0xffffff;
+}
+function namaOpsi(kunci, nilai) {
+  return PILIHAN_KUE.find(p => p.kunci === kunci).opsi.find(o => o.nilai === nilai).nama;
+}
+// Rakit kue 3D sesuai pilihan, tampil di atas ban berjalan
+function rakitKue() {
+  if (grupKue) { grupCakes.remove(grupKue); }
+  grupKue = new THREE.Group();
+  const warnaRasa = warnaOpsi('rasa', kuePilihan.rasa);
+  const warnaIcing = warnaOpsi('icing', kuePilihan.icing);
+  // Piring
+  grupKue.add(silinder(1.35, 1.05, 0.14, 0xffffff, 0, 0.07, 0, 36));
+  if (kuePilihan.bentuk === 'bulat') {
+    grupKue.add(silinder(1.05, 1.1, 0.85, warnaRasa, 0, 0.56, 0, 36));
+    grupKue.add(silinder(1.12, 1.08, 0.3, warnaIcing, 0, 1.05, 0, 36));
+    // Lelehan icing di sisi
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      grupKue.add(bola(0.15, warnaIcing, Math.cos(a) * 1.08, 0.92 - (i % 2) * 0.14, Math.sin(a) * 1.08));
+    }
+  } else {
+    grupKue.add(kotak(1.95, 0.85, 1.95, warnaRasa, 0, 0.56, 0));
+    grupKue.add(kotak(2.08, 0.3, 2.08, warnaIcing, 0, 1.05, 0));
+    for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]])
+      grupKue.add(bola(0.16, warnaIcing, x * 1.02, 0.9, z * 1.02));
+  }
+  // Topping
+  if (kuePilihan.topping === 'ceri') {
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      const r = i === 0 ? 0 : 0.62;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      grupKue.add(bola(0.21, 0xdc2626, x, 1.38, z));
+      const tangkai = silinder(0.03, 0.03, 0.34, 0x16a34a, x + 0.07, 1.62, z);
+      tangkai.rotation.z = -0.4;
+      grupKue.add(tangkai);
+    }
+  } else if (kuePilihan.topping === 'taburan') {
+    for (let i = 0; i < 26; i++) {
+      const a = Math.random() * Math.PI * 2, r = Math.random() * 0.82;
+      const t = kotak(0.2, 0.06, 0.07, WARNA_CONFETTI[i % 6], Math.cos(a) * r, 1.24, Math.sin(a) * r);
+      t.rotation.y = Math.random() * Math.PI;
+      grupKue.add(t);
+    }
+  } else if (kuePilihan.topping === 'coklatChip') {
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + 0.3, r = i % 2 ? 0.45 : 0.8;
+      grupKue.add(kerucut(0.13, 0.24, 0x4a2c17, Math.cos(a) * r, 1.32, Math.sin(a) * r));
+    }
+  }
+  grupKue.position.set(-4.6, 1.88, 1.4);
+  grupCakes.add(grupKue);
+}
+// UI pilihan kue (HTML)
+const elPilihanKue = document.getElementById('cakesPilihan');
+function gambarPilihanKue() {
+  elPilihanKue.innerHTML = '';
+  for (const grup of PILIHAN_KUE) {
+    const div = document.createElement('div');
+    div.className = 'grupPilihan';
+    div.innerHTML = `<div class="label">${grup.label}</div>`;
+    const baris = document.createElement('div');
+    baris.className = 'pilihan';
+    for (const opsi of grup.opsi) {
+      const b = document.createElement('button');
+      b.textContent = opsi.nama;
+      b.classList.toggle('dipilih', kuePilihan[grup.kunci] === opsi.nilai);
+      b.addEventListener('click', () => {
+        if (cakesSibuk) return;
+        suaraKlik();
+        kuePilihan[grup.kunci] = opsi.nilai;
+        gambarPilihanKue();
+        rakitKue();
+      });
+      baris.appendChild(b);
+    }
+    div.appendChild(baris);
+    elPilihanKue.appendChild(div);
+  }
+}
+function pesananBaru() {
+  pesanan = {};
+  for (const grup of PILIHAN_KUE)
+    pesanan[grup.kunci] = grup.opsi[Math.floor(Math.random() * grup.opsi.length)].nilai;
+  document.getElementById('pesananTeks').textContent =
+    `📋 Pesanan: kue ${namaOpsi('bentuk', pesanan.bentuk)} rasa ${namaOpsi('rasa', pesanan.rasa)}, ` +
+    `icing ${namaOpsi('icing', pesanan.icing)}, topping ${namaOpsi('topping', pesanan.topping)}`;
+}
+function perbaruiInfoCakes() {
+  document.getElementById('cakesSkor').textContent = cakesSkor;
+  document.getElementById('cakesBenar').textContent = cakesBenar;
+}
+function mulaiCakes() {
+  cakesSkor = 0; cakesBenar = 0; cakesSibuk = false; animasiKue = null;
+  kuePilihan = { bentuk: 'bulat', rasa: 'coklat', icing: 'pink', topping: 'ceri' };
+  pesananBaru();
+  gambarPilihanKue();
+  rakitKue();
+  perbaruiInfoCakes();
+}
+document.getElementById('btnSajikan').addEventListener('click', () => {
+  if (cakesSibuk || !pesanan) return;
+  cakesSibuk = true;
+  const benar = PILIHAN_KUE.every(g => kuePilihan[g.kunci] === pesanan[g.kunci]);
+  if (benar) {
+    cakesSkor += 100; cakesBenar++;
+    perbaruiInfoCakes();
+    suaraBenar();
+    blobCakes.senangSampai = waktu + 1.4;
+    animasiKue = { jenis: 'pergi', t: 0 };
+    const pos = new THREE.Vector3();
+    grupKue.getWorldPosition(pos); pos.y += 2;
+    ledakkanConfetti(pos, 60);
+  } else {
+    suaraSalah();
+    animasiKue = { jenis: 'sampah', t: 0 };
+  }
+});
+function selesaiAnimasiKue() {
+  animasiKue = null;
+  cakesSibuk = false;
+  if (cakesBenar >= 5) {
+    suaraMenang();
+    const pos = new THREE.Vector3();
+    blobCakes.grup.getWorldPosition(pos); pos.y += 2.6;
+    ledakkanConfetti(pos, 110);
+    tampilOverlay('🧁', 'Dapur Juara!',
+      `Kamu menyajikan 5 kue dengan benar. Skor akhir: ${cakesSkor} poin!`, 'cakes');
+    return;
+  }
+  pesananBaru();
+  rakitKue();
+}
+// ============================================================
+// Navigasi antar ruangan + kamera
+// ============================================================
+let waktu = 0;
+const orbit = { theta: 0.35, phi: 1.08, radius: 24, target: new THREE.Vector3(0, 3.2, 0) };
+let animKamera = null; // {dariPos, kePos, dariTarget, keTarget, t, durasi, selesai}
+const targetKamera = new THREE.Vector3(0, 3.2, 0);
+
+function posisiOrbit() {
+  return new THREE.Vector3(
+    orbit.target.x + orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta),
+    orbit.target.y + orbit.radius * Math.cos(orbit.phi),
+    orbit.target.z + orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta)
+  );
+}
+function terbangKe(posisi, target, durasi = 1.5, selesai = null) {
+  animKamera = {
+    dariPos: camera.position.clone(), kePos: posisi.clone(),
+    dariTarget: targetKamera.clone(), keTarget: target.clone(),
+    t: 0, durasi, selesai,
+  };
+}
+const KAMERA_RUANGAN = {
+  pairs: { pos: new THREE.Vector3(100, 7.6, 13.5), target: new THREE.Vector3(99.4, 2.6, 0) },
+  shop:  { pos: new THREE.Vector3(200, 5.6, 14.5), target: new THREE.Vector3(200, 3.1, 0) },
+  cakes: { pos: new THREE.Vector3(300, 6.4, 14.5), target: new THREE.Vector3(299.6, 2.7, 0.8) },
+};
+const JUDUL_RUANGAN = {
+  rumah: 'Rumah Bermain', pairs: '🃏 Purble Pairs',
+  shop: '🎩 Purble Shop', cakes: '🧁 Comfy Cakes',
+};
+function masukRuangan(nama) {
+  modeAktif = nama;
+  suaraKlik();
+  document.getElementById('subJudul').textContent = JUDUL_RUANGAN[nama];
+  document.getElementById('btnRumah').style.display = nama === 'rumah' ? 'none' : 'flex';
+  document.getElementById('petunjukAwal').style.display = nama === 'rumah' ? 'block' : 'none';
+  for (const r of ['pairs', 'shop', 'cakes'])
+    document.getElementById('panel' + r[0].toUpperCase() + r.slice(1))
+      .classList.toggle('aktif', r === nama);
+  if (nama === 'rumah') {
+    terbangKe(posisiOrbit(), orbit.target.clone(), 1.6);
+  } else {
+    if (nama === 'pairs') mulaiPairs();
+    if (nama === 'shop') mulaiShop();
+    if (nama === 'cakes') mulaiCakes();
+    const k = KAMERA_RUANGAN[nama];
+    // Kamera terbang masuk: mulai dari depan pintu rumah lalu meluncur ke ruangan
+    terbangKe(k.pos, k.target, 1.7);
+  }
+}
+document.getElementById('btnRumah').addEventListener('click', () => masukRuangan('rumah'));
+
+// ---------- Overlay hasil ----------
+let overlayRuangan = 'pairs';
+function tampilOverlay(emoji, judul, teks, ruangan) {
+  overlayRuangan = ruangan;
+  document.getElementById('overlayEmoji').textContent = emoji;
+  document.getElementById('overlayJudul').textContent = judul;
+  document.getElementById('overlayTeks').textContent = teks;
+  document.getElementById('overlay').classList.add('aktif');
+}
+function tutupOverlay() { document.getElementById('overlay').classList.remove('aktif'); }
+document.getElementById('btnMainLagi').addEventListener('click', () => {
+  tutupOverlay(); suaraKlik();
+  if (overlayRuangan === 'pairs') mulaiPairs();
+  if (overlayRuangan === 'shop') mulaiShop();
+  if (overlayRuangan === 'cakes') mulaiCakes();
+});
+document.getElementById('btnKeRumah').addEventListener('click', () => {
+  tutupOverlay();
+  masukRuangan('rumah');
+});
+
+// ---------- Input: drag orbit, pinch/scroll zoom, klik pintu & kartu ----------
+const raycaster = new THREE.Raycaster();
+const penunjuk = new THREE.Vector2();
+let menyeret = false, sudahGeser = 0, terakhirX = 0, terakhirY = 0;
+const sentuhanAktif = new Map();
+let jarakPinchAwal = 0, radiusPinchAwal = 0;
+const elKanvas = renderer.domElement;
+
+elKanvas.addEventListener('pointerdown', (e) => {
+  sentuhanAktif.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  menyeret = true; sudahGeser = 0;
+  terakhirX = e.clientX; terakhirY = e.clientY;
+  if (sentuhanAktif.size === 2) {
+    const [a, b] = [...sentuhanAktif.values()];
+    jarakPinchAwal = Math.hypot(a.x - b.x, a.y - b.y);
+    radiusPinchAwal = orbit.radius;
+  }
+});
+elKanvas.addEventListener('pointermove', (e) => {
+  if (!sentuhanAktif.has(e.pointerId)) return;
+  sentuhanAktif.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (modeAktif !== 'rumah' || animKamera) return;
+  if (sentuhanAktif.size === 2) {
+    const [a, b] = [...sentuhanAktif.values()];
+    const jarak = Math.hypot(a.x - b.x, a.y - b.y);
+    if (jarakPinchAwal > 0)
+      orbit.radius = THREE.MathUtils.clamp(radiusPinchAwal * jarakPinchAwal / jarak, 13, 34);
+    sudahGeser += 10;
+    return;
+  }
+  if (!menyeret) return;
+  const dx = e.clientX - terakhirX, dy = e.clientY - terakhirY;
+  terakhirX = e.clientX; terakhirY = e.clientY;
+  sudahGeser += Math.abs(dx) + Math.abs(dy);
+  orbit.theta -= dx * 0.006;
+  orbit.phi = THREE.MathUtils.clamp(orbit.phi - dy * 0.005, 0.55, 1.42);
+});
+function lepasPenunjuk(e) {
+  const adalahKlik = menyeret && sudahGeser < 7 && sentuhanAktif.size === 1;
+  sentuhanAktif.delete(e.pointerId);
+  if (sentuhanAktif.size === 0) menyeret = false;
+  if (!adalahKlik || animKamera) return;
+  // Raycast klik
+  penunjuk.x = (e.clientX / window.innerWidth) * 2 - 1;
+  penunjuk.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(penunjuk, camera);
+  if (modeAktif === 'rumah') {
+    const kena = raycaster.intersectObjects(pintuKlik, false);
+    if (kena.length) masukRuangan(kena[0].object.userData.ruangan);
+  } else if (modeAktif === 'pairs') {
+    const kena = raycaster.intersectObjects(kartuList.map(k => k.kartu), false);
+    if (kena.length) klikKartu(kena[0].object.userData.indeksKartu);
+  }
+}
+elKanvas.addEventListener('pointerup', lepasPenunjuk);
+elKanvas.addEventListener('pointercancel', lepasPenunjuk);
+elKanvas.addEventListener('wheel', (e) => {
+  if (modeAktif !== 'rumah') return;
+  e.preventDefault();
+  orbit.radius = THREE.MathUtils.clamp(orbit.radius + e.deltaY * 0.02, 13, 34);
+}, { passive: false });
+
+// ---------- Animasi utama ----------
+const jam = new THREE.Clock();
+function easing(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+function animasi() {
+  requestAnimationFrame(animasi);
+  const dt = Math.min(jam.getDelta(), 0.05);
+  waktu += dt;
+
+  // Kamera
+  if (animKamera) {
+    animKamera.t += dt / animKamera.durasi;
+    const k = easing(Math.min(animKamera.t, 1));
+    camera.position.lerpVectors(animKamera.dariPos, animKamera.kePos, k);
+    targetKamera.lerpVectors(animKamera.dariTarget, animKamera.keTarget, k);
+    if (animKamera.t >= 1) {
+      const selesai = animKamera.selesai;
+      animKamera = null;
+      if (selesai) selesai();
+    }
+  } else if (modeAktif === 'rumah') {
+    camera.position.copy(posisiOrbit());
+    targetKamera.copy(orbit.target);
+  }
+  camera.lookAt(targetKamera);
+
+  // Awan bergerak & matahari berputar pelan
+  for (const awan of awanList) {
+    awan.position.x += awan.userData.kecepatan * dt;
+    if (awan.position.x > 28) awan.position.x = -28;
+  }
+  if (grupRumah.userData.matahari) grupRumah.userData.matahari.rotation.z += dt * 0.06;
+
+  // Blob: bobbing, kedip, melambai, lompat senang
+  for (const b of semuaBlob) {
+    const senang = waktu < b.senangSampai;
+    const lompat = senang ? Math.abs(Math.sin(waktu * 9 + b.fase)) * 0.55
+                          : Math.abs(Math.sin(waktu * 2.4 + b.fase)) * 0.13;
+    b.grup.position.y = b.dasarY + lompat;
+    const gepeng = 1 - Math.cos(waktu * (senang ? 18 : 4.8) + b.fase * 2) * (senang ? 0.07 : 0.025);
+    b.grup.scale.y = (b.grup.userData.skalaDasar || 1) * gepeng;
+    // Kedip tiap ~3,4 detik
+    const siklus = (waktu + b.fase) % 3.4;
+    const mataY = siklus > 3.28 ? 0.12 : 1;
+    for (const m of b.mata) {
+      m.putih.scale.y = 1.25 * mataY;
+      m.pupil.scale.y = 1.3 * mataY;
+      m.kilau.visible = mataY > 0.5;
+    }
+    // Melambai (blob halaman & saat senang)
+    if (b.melambai || senang) b.tanganKanan.rotation.z = -2.2 + Math.sin(waktu * 7 + b.fase) * 0.55;
+    else b.tanganKanan.rotation.z *= 0.9;
+  }
+
+  // Kartu Pairs: animasi flip halus
+  for (const k of kartuList) {
+    k.pivot.rotation.y += (k.targetPutar - k.pivot.rotation.y) * Math.min(1, dt * 9);
+    if (k.cocok) k.pivot.position.y += Math.sin(waktu * 3 + k.kartu.userData.indeksKartu) * dt * 0.12;
+  }
+
+  // Ban berjalan Cakes selalu bergerak
+  if (teksturBan) teksturBan.offset.x -= dt * 0.55;
+  for (const rol of rolBan) rol.rotation.y += dt * 4;
+
+  // Animasi kue disajikan
+  if (animasiKue && grupKue) {
+    animasiKue.t += dt;
+    const t = animasiKue.t;
+    if (animasiKue.jenis === 'pergi') {
+      grupKue.position.x += dt * 7.5;
+      grupKue.rotation.y += dt * 1.6;
+      if (grupKue.position.x > 8.6 || t > 2.2) selesaiAnimasiKue();
+    } else if (animasiKue.jenis === 'sampah') {
+      if (t < 0.55) { // goyang dulu
+        grupKue.rotation.z = Math.sin(t * 42) * 0.13;
+      } else { // meluncur ke tempat sampah lalu jatuh
+        grupKue.rotation.z = 0;
+        grupKue.position.x += dt * 9;
+        if (grupKue.position.x > 6.6) {
+          grupKue.position.y -= dt * 6;
+          grupKue.rotation.x += dt * 5;
+          const s = Math.max(0.01, grupKue.scale.x - dt * 1.6);
+          grupKue.scale.setScalar(s);
+        }
+        if (t > 1.9) { grupKue.scale.setScalar(1); grupKue.rotation.set(0, 0, 0); selesaiAnimasiKue(); }
+      }
+    }
+  }
+
+  perbaruiConfetti(dt);
+  renderer.render(scene, camera);
+}
+
+// Skala dasar blob yang diskalakan (agar squash tidak menimpa)
+for (const b of semuaBlob) b.grup.userData.skalaDasar = b.grup.scale.y;
+blobShop.dasarY = 0.55;
+
+// Kamera awal di halaman rumah
+camera.position.copy(posisiOrbit());
+camera.lookAt(orbit.target);
+animasi();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}</script></body>
+</html>
