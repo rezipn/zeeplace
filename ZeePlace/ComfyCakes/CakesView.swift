@@ -187,7 +187,6 @@ struct CakesView: View {
     }
 
     /// Bentuk dasar kue sesuai loyang.
-    @ViewBuilder
     private func bentukKue(_ bentuk: BentukKue) -> some Shape {
         switch bentuk {
         case .bulat:
