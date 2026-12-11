@@ -1,0 +1,17 @@
+{
+  "name": "Zee Place \u2014 Rumah Bermain",
+  "short_name": "Zee Place",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbcfe8",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
